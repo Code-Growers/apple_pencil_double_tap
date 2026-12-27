@@ -14,6 +14,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   final _applePencilDoubleTapPlugin = ApplePencilDoubleTap();
+  var _latest = 'No gesture yet';
 
   @override
   void initState() {
@@ -21,21 +22,24 @@ class _MyAppState extends State<MyApp> {
     initApplePencilListener();
   }
 
+  void _show(String gesture) {
+    debugPrint(gesture);
+    setState(() => _latest = gesture);
+  }
+
   void initApplePencilListener() {
     _applePencilDoubleTapPlugin.listen(
       v1Callback: (PreferredAction preferredAction) {
-        debugPrint(
-          'Double tap detected. Preferred user action: $preferredAction',
-        );
+        _show('Double tap detected. Preferred user action: $preferredAction');
       },
       onTapAction: (TapAction action) {
-        debugPrint('TapAction: $action');
+        _show('TapAction: $action');
       },
       onSqueeze: (SqueezeAction action) {
-        debugPrint('SqueezeAction: $action');
+        _show('SqueezeAction: $action');
       },
       onError: (e) {
-        debugPrint('Error: $e');
+        _show('Error: $e');
       },
     );
   }
@@ -53,11 +57,17 @@ class _MyAppState extends State<MyApp> {
         appBar: AppBar(
           title: const Text('Apple pencil double tap plugin example app'),
         ),
-        body: const Center(
-          child: TextField(
-            decoration: InputDecoration(
-              hintText: "Write with Apple Pencil. On a supported iPad, double-tap or squeeze and check the logs.",
-            ),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_latest),
+              const TextField(
+                decoration: InputDecoration(
+                  hintText: 'Write with Apple Pencil. On a supported iPad, double-tap or squeeze.',
+                ),
+              ),
+            ],
           ),
         ),
       ),

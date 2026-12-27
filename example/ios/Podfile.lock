@@ -1,5 +1,5 @@
 PODS:
-  - apple_pencil_double_tap (2.0.0):
+  - apple_pencil_double_tap (2.1.0):
     - Flutter
   - Flutter (1.0.0)
   - integration_test (0.0.1):
@@ -19,7 +19,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  apple_pencil_double_tap: 9591d4ad06dbba53235561d55f6797f4b8f626c6
+  apple_pencil_double_tap: 9518b440010c3d23bbff533790dd1788754edcdd
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
 

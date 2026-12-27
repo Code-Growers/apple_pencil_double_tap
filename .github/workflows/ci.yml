@@ -20,3 +20,29 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
+
+  ios:
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        packages: [enable-swift-package-manager, no-enable-swift-package-manager]
+    defaults:
+      run:
+        working-directory: example
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter config --${{ matrix.packages }}
+      - name: Start an iPad simulator
+        run: |
+          device=$(xcrun simctl create test-ipad "iPad Pro 13-inch (M5)")
+          xcrun simctl bootstatus "$device" -b
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+      - run: flutter test integration_test -d "$DEVICE"
+      - name: Native tests
+        run: |
+          flutter build ios --config-only --simulator --debug
+          xcodebuild test -quiet -workspace ios/Runner.xcworkspace -scheme Runner -destination "id=$DEVICE"

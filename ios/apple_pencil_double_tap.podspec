@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'apple_pencil_double_tap'
-  s.version          = '2.0.0'
+  s.version          = '2.1.0'
   s.summary          = 'Apple Pencil double-tap and squeeze events for Flutter.'
   s.description      = <<-DESC
 Apple Pencil gesture callbacks on compatible iPads, with iPhone Duo compatibility.
@@ -14,7 +14,7 @@ Gesture availability depends on the connected Apple Pencil model.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Code Growers s.r.o.' => 'adam.kvasnicka@codegrowers.tech' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'apple_pencil_double_tap/Sources/apple_pencil_double_tap/**/*.swift'
   s.dependency 'Flutter'
   s.platform = :ios, '15.0'
 

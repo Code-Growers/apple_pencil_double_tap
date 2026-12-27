@@ -26,35 +26,34 @@ class MethodChannelApplePencilDoubleTap extends ApplePencilDoubleTapPlatform {
     Function(SqueezeAction p1)? onSqueeze,
     Function(dynamic e)? onError,
   }) {
+    // A channel keeps the last message that nobody received and hands it to the
+    // next listener, where an old gesture would act on a new screen.
+    ServicesBinding.instance.channelBuffers
+      ..allowOverflow(methodChannel.name, true)
+      ..resize(methodChannel.name, 0);
     methodChannel.setMethodCallHandler((call) async {
       try {
-        if (call.method == 'onPencilDoubleTap') {
-          switch (call.arguments?.toString()) {
-            case 'switchPrevious':
-              v1Callback?.call(PreferredAction.switchPrevious);
-            case 'showColorPalette':
-              v1Callback?.call(PreferredAction.showColorPalette);
-            case 'showInkAttributes':
-              v1Callback?.call(PreferredAction.showInkAttributes);
-            case 'ignore':
-              v1Callback?.call(PreferredAction.ignore);
-            case 'switchEraser':
-              v1Callback?.call(PreferredAction.switchEraser);
-            default:
-              v1Callback?.call(PreferredAction.unknown);
-          }
+        switch (call.method) {
+          case 'onPencilDoubleTap':
+            v1Callback?.call(PreferredAction.fromString('${call.arguments}'));
+          case 'onPencilDoubleTapV2':
+            onTapAction?.call(TapAction.fromJson(call.arguments));
+          case 'onPencilSqueeze':
+            onSqueeze?.call(SqueezeAction.fromJson(call.arguments));
         }
-        if (call.method == "onPencilDoubleTapV2") {
-          onTapAction?.call(TapAction.fromJson(call.arguments));
-        }
-        if (call.method == "onPencilSqueeze") {
-          onSqueeze?.call(SqueezeAction.fromJson(call.arguments));
-        }
-      } catch (e) {
+      } catch (error, stack) {
         if (onError != null) {
-          onError.call(e);
+          onError(error);
         } else {
-          rethrow;
+          // Rethrowing would only answer the native side, which ignores it.
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: error,
+              stack: stack,
+              library: 'apple_pencil_double_tap',
+              context: ErrorDescription('while handling a Pencil gesture'),
+            ),
+          );
         }
       }
     });

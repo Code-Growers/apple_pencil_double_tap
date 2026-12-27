@@ -31,8 +31,8 @@ This package listens for UIKit gesture callbacks. It does not implement drawing,
 - iOS/iPadOS 15.0 or later
 - Apple Pencil (2nd generation) for double-tap
 - **Apple Pencil Pro** for squeeze gesture (requires iPadOS 17.5+)
-- Dart 3.13.0 or later
-- Flutter 3.47.0 or later
+- Dart 3.14.0 or later
+- Flutter 3.50.0 or later
 - Xcode 15.4 or later for the iOS 17.5 Pencil APIs; your Flutter version may require a newer Xcode
 
 ## Installation
@@ -40,7 +40,7 @@ This package listens for UIKit gesture callbacks. It does not implement drawing,
 In the `dependencies:` section of your `pubspec.yaml`, add the following line:
 
 ```yaml
-apple_pencil_double_tap: ^2.0.0
+apple_pencil_double_tap: ^2.1.0
 ```
 
 Then run:
@@ -132,7 +132,7 @@ The main class for interacting with Apple Pencil.
 
 #### Methods
 
-- `listen({...})` - Start listening for Apple Pencil interactions
+- `listen({...})` - Start listening for Apple Pencil interactions. Gestures made before are not delivered. Does nothing on the web and on platforms other than iOS
 - `dispose()` - Stop listening and clean up resources
 
 ### Callback Parameters
@@ -142,7 +142,7 @@ The main class for interacting with Apple Pencil.
 | `v1Callback`  | `Function(PreferredAction)?` | Legacy callback for iPadOS <17.5                             |
 | `onTapAction` | `Function(TapAction)?`       | Callback for double-tap events (iPadOS 17.5+)                |
 | `onSqueeze`   | `Function(SqueezeAction)?`   | Callback for squeeze events (Apple Pencil Pro, iPadOS 17.5+) |
-| `onError`     | `Function(dynamic)?`         | Error callback                                               |
+| `onError`     | `Function(dynamic)?`         | Errors from reading or handling an event. Without it they go to `FlutterError.onError` |
 
 ### TapAction
 
