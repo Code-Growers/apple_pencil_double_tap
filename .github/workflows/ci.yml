@@ -23,6 +23,7 @@ jobs:
 
   ios:
     runs-on: macos-26
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +42,9 @@ jobs:
           device=$(xcrun simctl create test-ipad "iPad Pro 13-inch (M5)")
           xcrun simctl bootstatus "$device" -b
           echo "DEVICE=$device" >> "$GITHUB_ENV"
-      - run: flutter test integration_test -d "$DEVICE"
+      - name: Build the example
+        run: flutter build ios --simulator --debug
+      - run: ../.github/integration_test.sh -d "$DEVICE"
       - name: Native tests
         run: |
           flutter build ios --config-only --simulator --debug
